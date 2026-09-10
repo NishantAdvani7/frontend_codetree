@@ -21,7 +21,7 @@ export class UserVerification{
         }
 
         try{
-               let verify=await fetch("http://localhost:9000/verify-token",{
+               let verify=await fetch("https://backend-codetree.onrender.com/verify-token",{
                method:"post",
                headers:{
                   Authorization: `Bearer ${token}`

@@ -40,7 +40,7 @@ createAcc.addEventListener("click", async(event) => {
         emailHint.classList.remove("error");
        
         try{
-                const info=await fetch("http://localhost:9000/sign_up",{
+                const info=await fetch("https://backend-codetree.onrender.com/sign_up",{
                 method:"post",
                 headers:{
                     "Content-Type":"application/json"

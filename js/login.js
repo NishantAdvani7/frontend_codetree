@@ -41,7 +41,7 @@ login.addEventListener("click",async(e)=>{
 
             const userPass=document.getElementById("password").value;
 
-            let data=await fetch("http://localhost:9000/login",{
+            let data=await fetch("https://backend-codetree.onrender.com/login",{
                 method:"post",
                 headers:{
                     "Content-Type":"application/json"

@@ -13,7 +13,7 @@ check.verifyToken().then((checkDone) => {
 // --- Socket.IO: created lazily, only when the user opens Sprout ---
 // Change this URL to your real deployed backend (e.g. your Render Web
 // Service URL), or use a relative path if Socket.IO is served same-origin.
-const SOCKET_URL = "http://127.0.0.1:8000"; // <-- update this
+const SOCKET_URL = "https://ai-backend-codetree.onrender.com"; // <-- update this
 let socket = null;
 
 function getSocket() {

@@ -46,7 +46,7 @@ submit.addEventListener("click", async (e) => {
         let token = document.cookie.split("=")[1];
 
         // Send OTP request to backend
-        let response = await fetch("http://localhost:9000/otp", {
+        let response = await fetch("https://backend-codetree.onrender.com/otp", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -108,7 +108,7 @@ otpVerifyBtn.addEventListener("click", async () => {
         let token = document.cookie.split("=")[1];
 
         // Send OTP verification request
-        let response = await fetch("http://localhost:9000/verify-otp", {
+        let response = await fetch("https://backend-codetree.onrender.com/verify-otp", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -158,7 +158,7 @@ otpResendBtn.addEventListener("click", async () => {
         let token = document.cookie.split("=")[1];
 
         // Resend OTP request
-        let response = await fetch("http://localhost:9000/otp", {
+        let response = await fetch("https://backend-codetree.onrender.com/otp", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

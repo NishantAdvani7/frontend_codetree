@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codetree - Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../CSS/login.css"/>
+</head>
+<body>
+
+  <!-- ambient drifting leaves, matching the loose leaves in the artwork -->
+  <svg class="drift-leaf" style="top:14%; left:10%;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#8fbf82"/>
+    <path d="M4 20C10 14 14 10 20 4" stroke="#2f5236" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="drift-leaf l2" style="top:68%; right:12%;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#6fa563"/>
+    <path d="M4 20C10 14 14 10 20 4" stroke="#254026" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="drift-leaf l3" style="top:22%; right:15%;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#b7d9a4"/>
+    <path d="M4 20C10 14 14 10 20 4" stroke="#4a7047" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <main class="card">
+    <div class="mark">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 27C6 14 14 6 27 6c0 13-8 21-21 21Z" fill="#d9b872"/>
+        <path d="M6 27C13 20 19 14 27 6" stroke="#7a5f26" stroke-width="1" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Welcome back</p>
+    <h1>Codetree</h1>
+    <p class="sub">Pick up right where you left off.</p>
+
+    <svg class="vein" viewBox="0 0 320 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 7 C60 2, 120 12, 160 7 C200 2, 260 12, 320 7" stroke="#c9a961" stroke-width="1" fill="none"/>
+      <path d="M60 5 L70 1 M120 9 L128 13 M200 5 L208 1 M260 9 L268 13" stroke="#c9a961" stroke-width="0.7"/>
+    </svg>
+
+    <form action="#" method="post">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        <p id="email-hint" class="hint">
+          Format: letters, optionally followed by up to 7 digits, ending in @gmail.com
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input id="password" name="password" type="password" placeholder="••••••••" required>
+          <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+            <svg class="eye-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path class="eye-open" d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+              <circle class="eye-open" cx="12" cy="12.5" r="2.5"/>
+              <path class="eye-closed" d="M12 5C7 5 2.73 8.11 1 12.5c.46.94 1.04 1.8 1.71 2.55L1 16.76l1.41 1.41 18-18L19 0 12 5zm0 12.5c-2.76 0-5-2.24-5-5 0-.77.18-1.5.49-2.15l1.56 1.56c-.03.19-.05.39-.05.59 0 1.38 1.12 2.5 2.5 2.5.2 0 .4-.02.59-.05l1.56 1.56c-.65.31-1.38.49-2.15.49z"/>
+              <line class="eye-closed" x1="2" y1="2" x2="22" y2="22" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="row">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button class="submit" type="submit" id="login">
+        <span class="button-text">Login</span>
+        <span class="button-loader">
+          <svg class="leaf-spin" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="currentColor"/>
+            <path d="M4 20C10 14 14 10 20 4" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+          </svg>
+          <svg class="leaf-spin" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="currentColor"/>
+            <path d="M4 20C10 14 14 10 20 4" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+          </svg>
+          <svg class="leaf-spin" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="currentColor"/>
+            <path d="M4 20C10 14 14 10 20 4" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+      </button>
+    </form>
+
+    <div class="divider">or continue with</div>
+
+    <div class="foot">
+      Don't have an account? <a href="../index.html">Sign Up</a>
+    </div>
+  </main>
+
+  <noscript>Please enable your Javascript in the browser</noscript>
+  <script src="../js/login.js" type="module"></script>
+
+</body>
+</html>

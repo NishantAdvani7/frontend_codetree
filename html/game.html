@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Practice Game - Codetree</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="../CSS/game.css"/>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="nav">
+        <a href="home.html" class="brand">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 27C6 14 14 6 27 6c0 13-8 21-21 21Z" fill="#d9b872"/>
+                <path d="M6 27C13 20 19 14 27 6" stroke="#7a5f26" stroke-width="1" stroke-linecap="round" fill="none"/>
+            </svg>
+            Codetree
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+            <ul class="nav-links nav-links-left">
+                <li><a href="./home.html">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5 12 5l8 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v8.5a1 1 0 0 0 1 1h3v-5h4v5h3a1 1 0 0 0 1-1V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Home
+                </a></li>
+                <li><a href="./contact.html">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Contact
+                </a></li>
+            </ul>
+
+            <div class="nav-divider">Explore</div>
+
+            <ul class="nav-links nav-links-right">
+                <li><a href="./study_material.html">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5V7M12 17v3.5M3.5 12H7M17 12h3.5M6 6l2 2M18 6l-2 2M6 18l2-2M18 18l-2-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                Study Material / AI Help
+                </a></li>
+                <li><a href="./video.html">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5V7M12 17v3.5M3.5 12H7M17 12h3.5M6 6l2 2M18 6l-2 2M6 18l2-2M18 18l-2-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                Video
+                </a></li>
+                <li><a href="#" class="active">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="18" height="9" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5v4M6 12.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="16" cy="11.3" r="1" fill="currentColor"/><circle cx="17.8" cy="13.5" r="1" fill="currentColor"/></svg>
+                    Game
+                </a></li>
+                <!-- <li><a href="./coming_soon.html">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v6A2.5 2.5 0 0 1 17.5 15H10l-4 3.5V15H6.5A2.5 2.5 0 0 1 4 12.5v-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    Chat
+                </a></li> -->
+            </ul>
+        </div>
+
+        <div class="nav-right">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <a href="signin.html" class="user-circle" title="Sign in">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.4" stroke="#f6f3e7" stroke-width="1.5"/>
+                    <path d="M5 19.5c1.4-3.4 4.2-5 7-5s5.6 1.6 7 5" stroke="#f6f3e7" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Decorative Leaves -->
+    <svg class="drift-leaf" style="top:10%; left:8%;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#8fbf82"/>
+        <path d="M4 20C10 14 14 10 20 4" stroke="#2f5236" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+    </svg>
+    <svg class="drift-leaf" style="top:70%; right:10%; animation-delay:-4s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#b7d9a4"/>
+        <path d="M4 20C10 14 14 10 20 4" stroke="#4a7047" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+    </svg>
+
+    <div class="container">
+        <div class="cards-wrapper">
+            <!-- Card 1: HTML Practice Game -->
+            <div class="game-card" onclick="window.location.href='html-practice-game.html'">
+                <div class="game-icon">
+                    &lt;/&gt;
+                </div>
+                <h1 class="game-title">HTML <span>Practice</span> Game</h1>
+                <p class="game-description">
+                    Master HTML by building elements, typing tags, and solving challenges. 
+                    Learn by doing in this interactive coding playground!
+                </p>
+                <div class="game-features">
+                    <div class="feature">
+                        <span class="feature-icon">⌨️</span>
+                        <span>Type & Learn</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎯</span>
+                        <span>Multiple Concepts</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🏆</span>
+                        <span>Earn Points</span>
+                    </div>
+                </div>
+                <button class="play-btn">Start Playing →</button>
+            </div>
+
+            <!-- Card 2: CSS Challenge Game -->
+            <div class="game-card" onclick="window.location.href='css-practice-game.html'">
+                <div class="game-icon">
+                    🎨
+                </div>
+                <h1 class="game-title">CSS <span>Style</span> Challenge</h1>
+                <p class="game-description">
+                    Design beautiful layouts, master selectors, and learn styling techniques. 
+                    Create stunning visuals with CSS!
+                </p>
+                <div class="game-features">
+                    <div class="feature">
+                        <span class="feature-icon">🎨</span>
+                        <span>Style Elements</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌈</span>
+                        <span>Color & Layout</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">✨</span>
+                        <span>Animations</span>
+                    </div>
+                </div>
+                <button class="play-btn">Start Playing →</button>
+            </div>
+
+            <!-- Card 3: JavaScript Logic Game -->
+            <div class="game-card" onclick="alert('JavaScript Game Coming Soon!')">
+                <div class="game-icon">
+                    ⚡
+                </div>
+                <h1 class="game-title">JavaScript <span>Logic</span> Quest</h1>
+                <p class="game-description">
+                    Master functions, loops, and logic! Build interactive features and 
+                    bring your web pages to life with JavaScript!
+                </p>
+                <div class="game-features">
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Functions & Logic</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔄</span>
+                        <span>Loops & Arrays</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎯</span>
+                        <span>DOM Manipulation</span>
+                    </div>
+                </div>
+                <button class="play-btn">Coming Soon 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+
+        import { UserVerification } from "../js/userVerification.js";
+
+        let check=new UserVerification();
+        let checkDone=await check.verifyToken();
+
+        if(checkDone==false){
+            window.location.href="./login.html"
+        }
+        // Mobile Menu Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('open');
+            navMenu.classList.toggle('open');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navToggle.classList.remove('open');
+                navMenu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

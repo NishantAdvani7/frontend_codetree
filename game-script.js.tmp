@@ -1,0 +1,1011 @@
+// Game State
+let currentGame = 'html-quiz';
+let score = 0;
+let level = 1;
+let timer = 30;
+let timerInterval = null;
+let gameData = {};
+
+// DOM Elements
+const drawer = document.getElementById('conceptDrawer');
+const drawerToggle = document.getElementById('drawerToggle');
+const closeDrawer = document.getElementById('closeDrawer');
+const gameArea = document.getElementById('gameArea');
+const gameTitle = document.getElementById('gameTitle');
+const currentTopic = document.getElementById('currentTopic');
+const conceptItems = document.querySelectorAll('.concept-item');
+
+// Drawer Controls
+drawerToggle.addEventListener('click', () => drawer.classList.add('open'));
+closeDrawer.addEventListener('click', () => drawer.classList.remove('open'));
+document.addEventListener('click', (e) => {
+    if (!drawer.contains(e.target) && !drawerToggle.contains(e.target)) {
+        drawer.classList.remove('open');
+    }
+});
+
+// Game Selection
+conceptItems.forEach(item => {
+    item.addEventListener('click', () => {
+        conceptItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        
+        currentGame = item.dataset.game;
+        drawer.classList.remove('open');
+        
+        loadGame(currentGame);
+    });
+});
+
+// Update Stats
+function updateStats() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('level').textContent = level;
+    document.getElementById('timer').textContent = timer;
+    
+    if (timer <= 10) {
+        document.getElementById('timer').classList.add('timer-warning');
+    } else {
+        document.getElementById('timer').classList.remove('timer-warning');
+    }
+}
+
+// Start Timer
+function startTimer(duration, onComplete) {
+    timer = duration;
+    updateStats();
+    
+    if (timerInterval) clearInterval(timerInterval);
+    
+    timerInterval = setInterval(() => {
+        timer--;
+        updateStats();
+        
+        if (timer <= 0) {
+            clearInterval(timerInterval);
+            if (onComplete) onComplete();
+        }
+    }, 1000);
+}
+
+// Stop Timer
+function stopTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+// Load Game
+function loadGame(gameType) {
+    stopTimer();
+    score = 0;
+    timer = 30;
+    updateStats();
+    
+    switch(gameType) {
+        case 'html-quiz':
+            loadHTMLQuiz();
+            break;
+        case 'speed-typer':
+            loadSpeedTyper();
+            break;
+        case 'match-master':
+            loadMatchMaster();
+            break;
+        case 'code-breaker':
+            loadCodeBreaker();
+            break;
+        case 'drag-drop':
+            loadDragDrop();
+            break;
+        case 'final-test':
+            loadFinalTest();
+            break;
+    }
+}
+
+// ===== GAME 1: HTML QUIZ MASTER (Replaces Tag Shooter) =====
+function loadHTMLQuiz() {
+    gameTitle.innerHTML = '🧠 HTML <span>Quiz</span> Master';
+    currentTopic.textContent = 'Answer Questions & Level Up!';
+    
+    // Comprehensive HTML Questions Pool
+    const easyQuestions = [
+        {
+            q: 'What does HTML stand for?',
+            options: ['Hyper Text Markup Language', 'High Tech Modern Language', 'Home Tool Markup Language', 'Hyperlinks Text Mark Language'],
+            correct: 0,
+            explanation: 'HTML stands for Hyper Text Markup Language - it\'s the standard markup language for web pages.'
+        },
+        {
+            q: 'Which tag is used to create a paragraph?',
+            options: ['<p>', '<para>', '<paragraph>', '<pg>'],
+            correct: 0,
+            explanation: 'The <p> tag defines a paragraph in HTML.'
+        },
+        {
+            q: 'What is the correct tag for the largest heading?',
+            options: ['<h6>', '<h1>', '<head>', '<heading>'],
+            correct: 1,
+            explanation: '<h1> creates the largest heading. Headings range from <h1> (largest) to <h6> (smallest).'
+        },
+        {
+            q: 'Which tag is used to create a line break?',
+            options: ['<break>', '<br>', '<lb>', '<newline>'],
+            correct: 1,
+            explanation: 'The <br> tag inserts a single line break.'
+        },
+        {
+            q: 'Which tag is used to create a hyperlink?',
+            options: ['<link>', '<a>', '<href>', '<hyperlink>'],
+            correct: 1,
+            explanation: 'The <a> (anchor) tag creates hyperlinks.'
+        },
+        {
+            q: 'What attribute is used to specify the URL in a link?',
+            options: ['src', 'href', 'url', 'link'],
+            correct: 1,
+            explanation: 'The href attribute specifies the URL of the page the link goes to.'
+        },
+        {
+            q: 'Which tag is used to insert an image?',
+            options: ['<image>', '<img>', '<pic>', '<photo>'],
+            correct: 1,
+            explanation: 'The <img> tag is used to embed images in HTML.'
+        },
+        {
+            q: 'What attribute specifies the image source?',
+            options: ['href', 'link', 'src', 'source'],
+            correct: 2,
+            explanation: 'The src attribute specifies the path to the image.'
+        },
+        {
+            q: 'Which tag creates an unordered list?',
+            options: ['<ol>', '<ul>', '<list>', '<ulist>'],
+            correct: 1,
+            explanation: 'The <ul> tag creates an unordered (bulleted) list.'
+        },
+        {
+            q: 'Which tag creates list items?',
+            options: ['<item>', '<li>', '<list>', '<i>'],
+            correct: 1,
+            explanation: 'The <li> tag defines a list item in ordered or unordered lists.'
+        }
+    ];
+    
+    const mediumQuestions = [
+        {
+            q: 'Which HTML element is used to define important text?',
+            options: ['<b>', '<strong>', '<important>', '<i>'],
+            correct: 1,
+            explanation: '<strong> indicates strong importance and is semantically meaningful.'
+        },
+        {
+            q: 'What is the correct HTML for creating a text input field?',
+            options: ['<textfield>', '<input type="text">', '<textbox>', '<text>'],
+            correct: 1,
+            explanation: '<input type="text"> creates a single-line text input field.'
+        },
+        {
+            q: 'Which attribute provides alternative text for an image?',
+            options: ['title', 'alt', 'text', 'description'],
+            correct: 1,
+            explanation: 'The alt attribute provides alternative text for accessibility.'
+        },
+        {
+            q: 'Which tag is used to define a table row?',
+            options: ['<row>', '<tr>', '<td>', '<table-row>'],
+            correct: 1,
+            explanation: 'The <tr> tag defines a table row.'
+        },
+        {
+            q: 'What does the <div> element do?',
+            options: ['Creates division', 'Defines a block-level container', 'Makes dividers', 'Creates divisions in text'],
+            correct: 1,
+            explanation: '<div> defines a division or section and is a block-level container.'
+        },
+        {
+            q: 'Which tag defines a button?',
+            options: ['<btn>', '<button>', '<input type="button">', 'Both B and C'],
+            correct: 3,
+            explanation: 'Both <button> and <input type="button"> create buttons.'
+        },
+        {
+            q: 'What is the correct HTML for making a checkbox?',
+            options: ['<checkbox>', '<input type="checkbox">', '<check>', '<input type="check">'],
+            correct: 1,
+            explanation: '<input type="checkbox"> creates a checkbox.'
+        },
+        {
+            q: 'Which tag is used for creating a dropdown list?',
+            options: ['<list>', '<dropdown>', '<select>', '<options>'],
+            correct: 2,
+            explanation: 'The <select> tag creates a dropdown list.'
+        },
+        {
+            q: 'What is the purpose of the <span> element?',
+            options: ['Creates space', 'Inline container', 'Spans text', 'Line separator'],
+            correct: 1,
+            explanation: '<span> is an inline container used to group elements for styling.'
+        },
+        {
+            q: 'Which attribute makes an input field required?',
+            options: ['required', 'mandatory', 'needed', 'must'],
+            correct: 0,
+            explanation: 'The required attribute makes an input field mandatory.'
+        }
+    ];
+    
+    const hardQuestions = [
+        {
+            q: 'Which semantic tag defines a navigation section?',
+            options: ['<navigation>', '<nav>', '<menu>', '<links>'],
+            correct: 1,
+            explanation: 'The <nav> tag defines navigation links.'
+        },
+        {
+            q: 'What is the purpose of the <article> tag?',
+            options: ['Creates articles', 'Defines independent content', 'Makes text italic', 'Creates blog posts'],
+            correct: 1,
+            explanation: '<article> represents independent, self-contained content.'
+        },
+        {
+            q: 'Which tag defines a section in a document?',
+            options: ['<div>', '<section>', '<part>', '<segment>'],
+            correct: 1,
+            explanation: '<section> defines a thematic grouping of content.'
+        },
+        {
+            q: 'What does the <aside> element represent?',
+            options: ['Side content', 'Content indirectly related to main content', 'Sidebar', 'All of the above'],
+            correct: 3,
+            explanation: '<aside> represents content tangentially related to the main content.'
+        },
+        {
+            q: 'Which attribute opens a link in a new tab?',
+            options: ['newtab', 'target="_blank"', 'new="true"', 'window="new"'],
+            correct: 1,
+            explanation: 'target="_blank" opens the link in a new tab/window.'
+        },
+        {
+            q: 'What is the correct HTML5 doctype?',
+            options: ['<!DOCTYPE HTML>', '<!DOCTYPE html>', '<DOCTYPE>', 'Both A and B'],
+            correct: 3,
+            explanation: 'HTML5 doctype is case-insensitive: <!DOCTYPE html> or <!DOCTYPE HTML>.'
+        },
+        {
+            q: 'Which tag embeds external content?',
+            options: ['<embed>', '<iframe>', '<object>', 'All of the above'],
+            correct: 3,
+            explanation: 'All three can embed external content, each with different use cases.'
+        },
+        {
+            q: 'What is the purpose of the data-* attribute?',
+            options: ['Stores data', 'Stores custom data attributes', 'Database connection', 'Data validation'],
+            correct: 1,
+            explanation: 'data-* attributes store custom data private to the page.'
+        },
+        {
+            q: 'Which input type is used for email addresses?',
+            options: ['<input type="mail">', '<input type="email">', '<input type="e-mail">', '<email>'],
+            correct: 1,
+            explanation: '<input type="email"> validates email addresses.'
+        },
+        {
+            q: 'What does the <meta> tag define?',
+            options: ['Metadata about document', 'Meta information', 'Document properties', 'All of the above'],
+            correct: 3,
+            explanation: '<meta> provides metadata about the HTML document.'
+        }
+    ];
+    
+    // Select questions based on level difficulty
+    let questionPool = [...easyQuestions];
+    if (level >= 2) questionPool = [...questionPool, ...mediumQuestions];
+    if (level >= 3) questionPool = [...questionPool, ...hardQuestions];
+    
+    // Shuffle and select questions
+    const shuffled = questionPool.sort(() => Math.random() - 0.5);
+    const questionsToAsk = level === 1 ? 5 : level === 2 ? 8 : 10;
+    const selectedQuestions = shuffled.slice(0, questionsToAsk);
+    
+    gameData.questions = selectedQuestions;
+    gameData.currentQuestion = 0;
+    gameData.answers = [];
+    gameData.correctAnswers = 0;
+    gameData.totalQuestions = selectedQuestions.length;
+    
+    const timeLimit = level === 1 ? 60 : level === 2 ? 90 : 120;
+    startTimer(timeLimit, () => showQuizResults());
+    
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const question = gameData.questions[gameData.currentQuestion];
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card">
+            <div style="text-align: center; margin-bottom: 16px;">
+                <div class="test-progress" id="quizProgress"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <div style="font-size: 13px; color: var(--sage);">
+                    Question ${gameData.currentQuestion + 1} of ${gameData.totalQuestions}
+                </div>
+                <div style="font-size: 12px; color: var(--gold); padding: 4px 12px; background: rgba(217,184,114,0.2); border-radius: 6px;">
+                    Level ${level}
+                </div>
+            </div>
+            <div class="challenge-question">${question.q}</div>
+        </div>
+        
+        <div class="options-list" id="quizOptions"></div>
+        
+        <div id="quizFeedback"></div>
+    `;
+    
+    // Progress dots
+    const progress = document.getElementById('quizProgress');
+    gameData.questions.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot';
+        if (i < gameData.currentQuestion) {
+            dot.classList.add(gameData.answers[i] === gameData.questions[i].correct ? 'correct' : 'wrong');
+        }
+        if (i === gameData.currentQuestion) dot.classList.add('current');
+        progress.appendChild(dot);
+    });
+    
+    // Options
+    const optionsDiv = document.getElementById('quizOptions');
+    question.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = option;
+        btn.addEventListener('click', () => answerQuiz(index));
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function answerQuiz(selectedIndex) {
+    const question = gameData.questions[gameData.currentQuestion];
+    gameData.answers[gameData.currentQuestion] = selectedIndex;
+    
+    const feedback = document.getElementById('quizFeedback');
+    const isCorrect = selectedIndex === question.correct;
+    
+    if (isCorrect) {
+        gameData.correctAnswers++;
+        score += 10;
+        updateStats();
+        feedback.innerHTML = `<div class="feedback correct">✓ Correct! +10 points<br><small style="font-size: 12px; opacity: 0.8;">${question.explanation}</small></div>`;
+    } else {
+        feedback.innerHTML = `<div class="feedback wrong">✗ Wrong<br><small style="font-size: 12px; opacity: 0.8;">Correct: ${question.options[question.correct]}<br>${question.explanation}</small></div>`;
+    }
+    
+    // Disable all buttons
+    document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+        btn.style.cursor = 'not-allowed';
+    });
+    
+    setTimeout(() => {
+        gameData.currentQuestion++;
+        
+        if (gameData.currentQuestion < gameData.questions.length) {
+            renderQuizQuestion();
+        } else {
+            stopTimer();
+            showQuizResults();
+        }
+    }, 3000);
+}
+
+function showQuizResults() {
+    const percentage = Math.round((gameData.correctAnswers / gameData.totalQuestions) * 100);
+    const passed = percentage >= 70;
+    
+    let resultMessage = '';
+    let emoji = '';
+    
+    if (percentage >= 90) {
+        resultMessage = 'Outstanding! You\'re an HTML Master!';
+        emoji = '🏆';
+    } else if (percentage >= 70) {
+        resultMessage = 'Great job! You passed!';
+        emoji = '🎉';
+    } else if (percentage >= 50) {
+        resultMessage = 'Not bad! Keep practicing!';
+        emoji = '📚';
+    } else {
+        resultMessage = 'Keep learning! Try again!';
+        emoji = '💪';
+    }
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card" style="text-align: center;">
+            <div style="font-size: 80px; margin: 20px 0;">
+                ${emoji}
+            </div>
+            <div class="challenge-question">${passed ? '✓ PASSED!' : '✗ FAILED'}</div>
+            <div style="font-size: 64px; color: var(--gold); margin: 20px 0; font-weight: 700;">
+                ${percentage}%
+            </div>
+            <div class="challenge-hint" style="font-size: 16px; margin-bottom: 24px;">
+                ${resultMessage}
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 400px; margin: 24px auto; text-align: left;">
+                <div style="padding: 16px; background: rgba(111,165,99,0.2); border-radius: 12px; border: 1px solid var(--success);">
+                    <div style="font-size: 12px; color: var(--sage); margin-bottom: 4px;">CORRECT</div>
+                    <div style="font-size: 28px; color: var(--success); font-weight: 600;">${gameData.correctAnswers}</div>
+                </div>
+                <div style="padding: 16px; background: rgba(217,123,106,0.2); border-radius: 12px; border: 1px solid var(--error);">
+                    <div style="font-size: 12px; color: rgba(246,243,231,0.6); margin-bottom: 4px;">WRONG</div>
+                    <div style="font-size: 28px; color: var(--error); font-weight: 600;">${gameData.totalQuestions - gameData.correctAnswers}</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 24px;">
+                <div style="font-size: 13px; color: var(--sage); margin-bottom: 12px;">
+                    Current Level: <strong style="color: var(--gold);">${level}</strong>
+                </div>
+                ${passed ? '<div style="font-size: 14px; color: var(--success); margin-bottom: 16px;">🎊 Level Up! Difficulty increased!</div>' : ''}
+            </div>
+            
+            <button class="submit-btn" onclick="nextQuizRound(${passed})" style="margin-top: 12px;">
+                ${passed ? 'Next Level →' : 'Try Again →'}
+            </button>
+        </div>
+    `;
+}
+
+function nextQuizRound(passed) {
+    if (passed) {
+        level++;
+        updateStats();
+    }
+    loadHTMLQuiz();
+}
+
+// ===== GAME 2: SPEED TYPER =====
+function loadSpeedTyper() {
+    gameTitle.innerHTML = '⚡ <span>Speed</span> Typer';
+    currentTopic.textContent = 'Type tags as fast as you can!';
+    
+    const tags = ['<h1>', '<p>', '<div>', '<span>', '<a>', '<img>', '<ul>', '<li>', '<form>', '<input>', '<button>', '<header>', '<nav>', '<footer>'];
+    
+    gameData.tags = tags;
+    gameData.currentTagIndex = 0;
+    gameData.correctCount = 0;
+    
+    startTimer(30, () => {
+        gameArea.innerHTML = `
+            <div class="challenge-card">
+                <div class="challenge-question">Time's Up!</div>
+                <div style="font-size: 48px; color: var(--gold); margin: 20px 0;">${gameData.correctCount}</div>
+                <div class="challenge-hint">Tags typed correctly</div>
+                <button class="submit-btn" onclick="loadSpeedTyper()">Play Again</button>
+            </div>
+        `;
+    });
+    
+    renderSpeedTyper();
+}
+
+function renderSpeedTyper() {
+    const tag = gameData.tags[Math.floor(Math.random() * gameData.tags.length)];
+    gameData.currentTag = tag;
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card" style="text-align: center;">
+            <div class="challenge-hint" style="margin-bottom: 16px;">Type this tag:</div>
+            <div style="font-size: 48px; font-family: 'Fira Code', monospace; color: var(--gold); margin: 24px 0;">
+                ${tag}
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" class="code-input" id="speedInput" placeholder="Type here..." autocomplete="off" style="text-align: center; font-size: 24px;">
+        </div>
+        
+        <div id="speedFeedback"></div>
+    `;
+    
+    const input = document.getElementById('speedInput');
+    input.focus();
+    
+    input.addEventListener('input', () => {
+        if (input.value === gameData.currentTag) {
+            gameData.correctCount++;
+            score += 5;
+            updateStats();
+            document.getElementById('speedFeedback').innerHTML = '<div class="feedback correct">✓ Correct!</div>';
+            setTimeout(() => renderSpeedTyper(), 300);
+        }
+    });
+}
+
+// ===== GAME 3: MATCH MASTER =====
+function loadMatchMaster() {
+    gameTitle.innerHTML = '🔗 Match <span>Master</span>';
+    currentTopic.textContent = 'Match opening & closing tags';
+    
+    const pairs = [
+        ['<h1>', '</h1>'],
+        ['<p>', '</p>'],
+        ['<div>', '</div>'],
+        ['<a>', '</a>'],
+        ['<ul>', '</ul>'],
+        ['<li>', '</li>']
+    ];
+    
+    gameData.pairs = pairs;
+    gameData.selected = null;
+    gameData.matched = [];
+    
+    renderMatchMaster();
+}
+
+function renderMatchMaster() {
+    const allTags = [...gameData.pairs.flat()].sort(() => Math.random() - 0.5);
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card">
+            <div class="challenge-question">Click two matching tags!</div>
+            <div class="challenge-hint">Find the opening and closing tag pairs</div>
+        </div>
+        
+        <div class="game-grid" id="matchGrid"></div>
+        
+        <div id="matchFeedback"></div>
+    `;
+    
+    const grid = document.getElementById('matchGrid');
+    
+    allTags.forEach((tag, index) => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.textContent = tag;
+        card.dataset.tag = tag;
+        card.dataset.index = index;
+        
+        if (gameData.matched.includes(tag)) {
+            card.classList.add('matched');
+        } else {
+            card.addEventListener('click', () => handleMatchClick(card, tag));
+        }
+        
+        grid.appendChild(card);
+    });
+}
+
+function handleMatchClick(card, tag) {
+    if (gameData.selected === null) {
+        gameData.selected = { card, tag };
+        card.classList.add('flipped');
+    } else {
+        const firstTag = gameData.selected.tag;
+        const secondTag = tag;
+        
+        const isMatch = gameData.pairs.some(pair => 
+            (pair[0] === firstTag && pair[1] === secondTag) || 
+            (pair[1] === firstTag && pair[0] === secondTag)
+        );
+        
+        if (isMatch) {
+            gameData.matched.push(firstTag, secondTag);
+            score += 15;
+            updateStats();
+            document.getElementById('matchFeedback').innerHTML = '<div class="feedback correct">✓ Match Found! +15</div>';
+            setTimeout(() => document.getElementById('matchFeedback').innerHTML = '', 1000);
+            
+            if (gameData.matched.length === gameData.pairs.length * 2) {
+                setTimeout(() => {
+                    level++;
+                    gameData.matched = [];
+                    renderMatchMaster();
+                }, 1500);
+            }
+        } else {
+            document.getElementById('matchFeedback').innerHTML = '<div class="feedback wrong">✗ Not a match</div>';
+            setTimeout(() => document.getElementById('matchFeedback').innerHTML = '', 1000);
+        }
+        
+        gameData.selected.card.classList.remove('flipped');
+        gameData.selected = null;
+        
+        setTimeout(() => renderMatchMaster(), 500);
+    }
+}
+
+// ===== GAME 4: CODE BREAKER =====
+function loadCodeBreaker() {
+    gameTitle.innerHTML = '🔓 Code <span>Breaker</span>';
+    currentTopic.textContent = 'Fix the broken HTML';
+    
+    const challenges = [
+        { broken: '<h1>Hello</h2>', fixed: '<h1>Hello</h1>', hint: 'Closing tag doesn\'t match' },
+        { broken: '<p>Text<p>', fixed: '<p>Text</p>', hint: 'Missing closing slash' },
+        { broken: '<div><span>Text</div></span>', fixed: '<div><span>Text</span></div>', hint: 'Tags are nested incorrectly' },
+        { broken: '<img src="photo.jpg"', fixed: '<img src="photo.jpg">', hint: 'Missing closing bracket' },
+        { broken: '<a href="page.html">Link<a>', fixed: '<a href="page.html">Link</a>', hint: 'Closing tag missing slash' }
+    ];
+    
+    gameData.challenges = challenges;
+    gameData.currentChallenge = 0;
+    
+    renderCodeBreaker();
+}
+
+function renderCodeBreaker() {
+    const challenge = gameData.challenges[gameData.currentChallenge];
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card">
+            <div class="challenge-question">Fix this broken code:</div>
+            <div style="font-family: 'Fira Code', monospace; font-size: 18px; margin: 16px 0; padding: 16px; background: rgba(217,123,106,0.2); border-radius: 8px; color: var(--error);">
+                ${challenge.broken}
+            </div>
+            <div class="challenge-hint">💡 Hint: ${challenge.hint}</div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" class="code-input" id="breakerInput" value="${challenge.broken}" autocomplete="off">
+            <button class="submit-btn" id="breakerSubmit">Fix It! →</button>
+        </div>
+        
+        <div id="breakerFeedback"></div>
+    `;
+    
+    const input = document.getElementById('breakerInput');
+    const submit = document.getElementById('breakerSubmit');
+    
+    submit.addEventListener('click', () => checkCodeBreaker(input.value));
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkCodeBreaker(input.value);
+    });
+    
+    input.focus();
+    input.select();
+}
+
+function checkCodeBreaker(answer) {
+    const challenge = gameData.challenges[gameData.currentChallenge];
+    const feedback = document.getElementById('breakerFeedback');
+    
+    if (answer.trim() === challenge.fixed) {
+        score += 25;
+        updateStats();
+        feedback.innerHTML = '<div class="feedback correct">✓ Fixed! +25 points</div>';
+        
+        setTimeout(() => {
+            gameData.currentChallenge++;
+            if (gameData.currentChallenge < gameData.challenges.length) {
+                renderCodeBreaker();
+            } else {
+                level++;
+                gameData.currentChallenge = 0;
+                renderCodeBreaker();
+            }
+        }, 1500);
+    } else {
+        feedback.innerHTML = '<div class="feedback wrong">✗ Still broken. Try again!</div>';
+        setTimeout(() => feedback.innerHTML = '', 2000);
+    }
+}
+
+// ===== GAME 5: DRAG & DROP (Replaces Memory Cards) =====
+function loadDragDrop() {
+    gameTitle.innerHTML = '🎪 Drag & <span>Drop</span>';
+    currentTopic.textContent = 'Build a webpage by dragging tags!';
+    
+    gameData.dragLevel = 1;
+    renderDragDrop();
+}
+
+function renderDragDrop() {
+    const challenges = [
+        {
+            instruction: 'Build a basic page structure',
+            available: ['<header>', '<main>', '<footer>', '<nav>', '<aside>'],
+            slots: ['Page Header', 'Navigation', 'Main Content', 'Page Footer'],
+            correct: ['<header>', '<nav>', '<main>', '<footer>']
+        },
+        {
+            instruction: 'Create a content section',
+            available: ['<h1>', '<p>', '<div>', '<span>', '<img>'],
+            slots: ['Heading', 'Paragraph', 'Container', 'Image'],
+            correct: ['<h1>', '<p>', '<div>', '<img>']
+        }
+    ];
+    
+    const challenge = challenges[(gameData.dragLevel - 1) % challenges.length];
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card">
+            <div class="challenge-question">${challenge.instruction}</div>
+            <div class="challenge-hint">Drag tags from left to right in the correct order</div>
+        </div>
+        
+        <div class="drag-zone">
+            <div class="drag-source">
+                <div class="zone-title">Available Tags</div>
+                <div id="dragSource"></div>
+            </div>
+            
+            <div class="drag-target">
+                <div class="zone-title">Drop Here (in order)</div>
+                <div id="dragTarget"></div>
+            </div>
+        </div>
+        
+        <button class="submit-btn" id="checkDrag">Check Structure →</button>
+        <div id="dragFeedback"></div>
+    `;
+    
+    const source = document.getElementById('dragSource');
+    const target = document.getElementById('dragTarget');
+    
+    // Create draggable items
+    challenge.available.forEach(tag => {
+        const item = document.createElement('div');
+        item.className = 'drag-item';
+        item.textContent = tag;
+        item.draggable = true;
+        item.dataset.tag = tag;
+        
+        item.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', tag);
+            item.classList.add('dragging');
+        });
+        
+        item.addEventListener('dragend', () => {
+            item.classList.remove('dragging');
+        });
+        
+        source.appendChild(item);
+    });
+    
+    // Create drop slots
+    challenge.slots.forEach((label, index) => {
+        const slot = document.createElement('div');
+        slot.className = 'drop-slot';
+        slot.textContent = label;
+        slot.dataset.index = index;
+        
+        slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slot.classList.add('drag-over');
+        });
+        
+        slot.addEventListener('dragleave', () => {
+            slot.classList.remove('drag-over');
+        });
+        
+        slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            
+            const tag = e.dataTransfer.getData('text/plain');
+            slot.textContent = tag;
+            slot.dataset.tag = tag;
+            slot.classList.add('filled');
+        });
+        
+        target.appendChild(slot);
+    });
+    
+    // Check button
+    document.getElementById('checkDrag').addEventListener('click', () => {
+        const slots = document.querySelectorAll('.drop-slot');
+        let correct = true;
+        
+        slots.forEach((slot, index) => {
+            if (slot.dataset.tag !== challenge.correct[index]) {
+                correct = false;
+            }
+        });
+        
+        const feedback = document.getElementById('dragFeedback');
+        if (correct) {
+            score += 30;
+            level++;
+            gameData.dragLevel++;
+            updateStats();
+            feedback.innerHTML = '<div class="feedback correct">✓ Perfect structure! +30 points</div>';
+            setTimeout(() => renderDragDrop(), 2000);
+        } else {
+            feedback.innerHTML = '<div class="feedback wrong">✗ Not quite right. Try again!</div>';
+            setTimeout(() => feedback.innerHTML = '', 2000);
+        }
+    });
+}
+
+// ===== GAME 6: FINAL TEST =====
+function loadFinalTest() {
+    gameTitle.innerHTML = '🏆 Final <span>Challenge</span>';
+    currentTopic.textContent = 'Ultimate HTML Test!';
+    
+    const questions = [
+        {
+            q: 'What tag creates a paragraph?',
+            options: ['<p>', '<para>', '<pg>', '<text>'],
+            correct: 0
+        },
+        {
+            q: 'Which tag is used for the largest heading?',
+            options: ['<h6>', '<h1>', '<head>', '<heading>'],
+            correct: 1
+        },
+        {
+            q: 'What tag creates a hyperlink?',
+            options: ['<link>', '<a>', '<href>', '<url>'],
+            correct: 1
+        },
+        {
+            q: 'Which tag is self-closing?',
+            options: ['<div>', '<p>', '<img>', '<span>'],
+            correct: 2
+        },
+        {
+            q: 'What tag creates an unordered list?',
+            options: ['<ol>', '<list>', '<ul>', '<ulist>'],
+            correct: 2
+        },
+        {
+            q: 'Which is a semantic HTML tag?',
+            options: ['<div>', '<span>', '<header>', '<container>'],
+            correct: 2
+        },
+        {
+            q: 'What tag is used for line breaks?',
+            options: ['<break>', '<lb>', '<br>', '<newline>'],
+            correct: 2
+        },
+        {
+            q: 'Which tag creates a button?',
+            options: ['<btn>', '<button>', '<input type="button">', 'Both B and C'],
+            correct: 3
+        },
+        {
+            q: 'What attribute specifies an image source?',
+            options: ['href', 'link', 'src', 'url'],
+            correct: 2
+        },
+        {
+            q: 'Which tag creates a table row?',
+            options: ['<row>', '<tr>', '<table-row>', '<trow>'],
+            correct: 1
+        }
+    ];
+    
+    gameData.questions = questions;
+    gameData.currentQuestion = 0;
+    gameData.answers = [];
+    gameData.correctAnswers = 0;
+    
+    startTimer(60, () => showTestResults());
+    
+    renderFinalTest();
+}
+
+function renderFinalTest() {
+    const question = gameData.questions[gameData.currentQuestion];
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card">
+            <div style="text-align: center; margin-bottom: 12px;">
+                <div class="test-progress" id="testProgress"></div>
+            </div>
+            <div style="font-size: 14px; color: var(--sage); margin-bottom: 8px;">Question ${gameData.currentQuestion + 1} of ${gameData.questions.length}</div>
+            <div class="challenge-question">${question.q}</div>
+        </div>
+        
+        <div class="options-list" id="testOptions"></div>
+    `;
+    
+    // Progress dots
+    const progress = document.getElementById('testProgress');
+    gameData.questions.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot';
+        if (i < gameData.currentQuestion) {
+            dot.classList.add(gameData.answers[i] === gameData.questions[i].correct ? 'correct' : 'wrong');
+        }
+        if (i === gameData.currentQuestion) dot.classList.add('current');
+        progress.appendChild(dot);
+    });
+    
+    // Options
+    const optionsDiv = document.getElementById('testOptions');
+    question.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = option;
+        btn.addEventListener('click', () => answerTest(index));
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function answerTest(selectedIndex) {
+    const question = gameData.questions[gameData.currentQuestion];
+    gameData.answers[gameData.currentQuestion] = selectedIndex;
+    
+    if (selectedIndex === question.correct) {
+        gameData.correctAnswers++;
+        score += 10;
+        updateStats();
+    }
+    
+    gameData.currentQuestion++;
+    
+    if (gameData.currentQuestion < gameData.questions.length) {
+        renderFinalTest();
+    } else {
+        stopTimer();
+        showTestResults();
+    }
+}
+
+function showTestResults() {
+    const percentage = Math.round((gameData.correctAnswers / gameData.questions.length) * 100);
+    const passed = percentage >= 70;
+    
+    gameArea.innerHTML = `
+        <div class="challenge-card" style="text-align: center;">
+            <div style="font-size: 72px; margin: 20px 0;">
+                ${passed ? '🏆' : '📚'}
+            </div>
+            <div class="challenge-question">
+                ${passed ? 'Congratulations!' : 'Keep Learning!'}
+            </div>
+            <div style="font-size: 48px; color: var(--gold); margin: 20px 0;">
+                ${percentage}%
+            </div>
+            <div class="challenge-hint">
+                You got ${gameData.correctAnswers} out of ${gameData.questions.length} correct!
+            </div>
+            <button class="submit-btn" onclick="loadFinalTest()" style="margin-top: 24px;">
+                Try Again
+            </button>
+        </div>
+    `;
+}
+
+// Initialize first game
+loadGame('tag-builder');
+
+
+// ===== GAME 6: FINAL CHALLENGE - HTML TAG CATCHER =====
+function loadFinalTest() {
+    gameTitle.innerHTML = '🏆 <span>Ultimate</span> Challenge';
+    currentTopic.textContent = 'Catch the correct HTML tags!';
+    
+    gameData.playerX = 400;
+    gameData.playerY = 500;
+    gameData.playerSpeed = 8;
+    gameData.playerWidth = 80;
+    gameData.playerHeight = 80;
+    gameData.lives = 3;
+    gameData.gameScore = 0;
+    gameData.level = 1;
+    gameData.fallingTags = [];
+    gameData.particles = [];
+    gameData.gameActive = false;
+    gameData.animationId = null;
+    gameData.spawnTimer = 0;
+    gameData.spawnRate = 80;
+    gameData.currentTarget = null;
+    
+    renderTagCatcherIntro();
+}
+
+function renderTagCatcherIntro() {
+    gameArea.innerHTML = `
+        <div class="challenge-card" style="text-align: center;">
+            <div class="challenge-question">🎮 HTML Tag Catcher</div>
+            <div style="font-size: 64px; margin: 20px 0;">🎯</div>

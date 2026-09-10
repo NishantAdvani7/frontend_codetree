@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Practice Game — Codetree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600&family=Work+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../CSS/game-style.css"/>
+</head>
+<body>
+  <svg class="leaf" style="top:80px;left:5%;" viewBox="0 0 24 24"><path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#8fbf82"/></svg>
+  <svg class="leaf" style="top:200px;right:8%;animation-delay:-3s;" viewBox="0 0 24 24"><path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#6fa563"/></svg>
+  <svg class="leaf" style="top:500px;left:12%;animation-delay:-6s;" viewBox="0 0 24 24"><path d="M4 20C4 11 10 4 20 4c0 10-7 16-16 16Z" fill="#b7d9a4"/></svg>
+
+  <a href="./game.html" class="back-button">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Back</span>
+  </a>
+
+  <button id="drawerToggle" class="drawer-toggle">🎨 <span>Choose Game</span></button>
+
+  <div id="conceptDrawer" class="drawer">
+    <div class="drawer-header">
+      <h2>Game Modes</h2>
+      <button id="closeDrawer" class="close-btn">✕</button>
+    </div>
+    <div class="drawer-content">
+      <div class="section-title">🎨 CSS Games</div>
+
+      <div class="concept-item active" data-game="css-quiz">
+        <span class="concept-icon">🧠</span>
+        <div>
+          <div class="concept-title">CSS Quiz Master</div>
+          <div class="concept-desc">Test knowledge · Easy → Hard</div>
+        </div>
+      </div>
+      <div class="concept-item" data-game="color-matcher">
+        <span class="concept-icon">🌈</span>
+        <div>
+          <div class="concept-title">Color Matcher</div>
+          <div class="concept-desc">Match HEX & RGB codes</div>
+        </div>
+      </div>
+      <div class="concept-item" data-game="selector-master">
+        <span class="concept-icon">🎯</span>
+        <div>
+          <div class="concept-title">Selector Master</div>
+          <div class="concept-desc">Write selectors that match</div>
+        </div>
+      </div>
+      <div class="concept-item" data-game="flexbox-froggy">
+        <span class="concept-icon">🐸</span>
+        <div>
+          <div class="concept-title">Flexbox Challenge</div>
+          <div class="concept-desc">Align frogs with flexbox</div>
+        </div>
+      </div>
+      <div class="concept-item" data-game="grid-garden">
+        <span class="concept-icon">🪴</span>
+        <div>
+          <div class="concept-title">Grid Garden</div>
+          <div class="concept-desc">Place items with CSS Grid</div>
+        </div>
+      </div>
+      <div class="concept-item" data-game="specificity-duel">
+        <span class="concept-icon">⚔️</span>
+        <div>
+          <div class="concept-title">Specificity Duel</div>
+          <div class="concept-desc">Which rule wins?</div>
+        </div>
+      </div>
+
+      <div class="section-title">📝 Test Mode</div>
+      <div class="concept-item test-mode" data-game="final-test">
+        <span class="concept-icon">🏆</span>
+        <div>
+          <div class="concept-title">Final Challenge</div>
+          <div class="concept-desc">Mixed advanced quiz</div>
+        </div>
+      </div>
+      <div class="concept-item test-mode" data-game="animation-studio">
+        <span class="concept-icon">🎬</span>
+        <div>
+          <div class="concept-title">Animation Studio</div>
+          <div class="concept-desc">Code editor + live preview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-wrapper">
+    <div class="game-header">
+      <div class="header-left">
+        <h1 class="game-title" id="gameTitle">🧠 CSS <span>Quiz</span> Master</h1>
+        <div class="current-topic" id="currentTopic">Test Your CSS Knowledge!</div>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="score">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Level</div>
+          <div class="stat-value" id="level">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Timer</div>
+          <div class="stat-value" id="timer">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="game-area" id="gameArea"></div>
+  </div>
+
+<script src="../js/css-game-script.js"></script>
+</body>
+</html>

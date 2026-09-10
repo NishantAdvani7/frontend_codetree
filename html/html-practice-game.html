@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Practice Game - Interactive Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600&family=Work+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/game-style.css">
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="game.html" class="back-button">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Back to Games</span>
+    </a>
+
+    <!-- Drawer Toggle Button -->
+    <button id="drawerToggle" class="drawer-toggle">
+        📚 <span>Choose Game</span>
+    </button>
+
+    <!-- Drawer Sidebar -->
+    <div id="conceptDrawer" class="drawer">
+        <div class="drawer-header">
+            <h2>Game Modes</h2>
+            <button id="closeDrawer" class="close-btn">✕</button>
+        </div>
+        <div class="drawer-content">
+            <div class="section-title">🎮 Concept Games</div>
+            
+            <div class="concept-item active" data-game="html-quiz">
+                <span class="concept-icon">🧠</span>
+                <div>
+                    <div class="concept-title">HTML Quiz Master</div>
+                    <div class="concept-desc">Answer questions & level up!</div>
+                </div>
+            </div>
+            
+            <div class="concept-item" data-game="speed-typer">
+                <span class="concept-icon">⚡</span>
+                <div>
+                    <div class="concept-title">Speed Typer</div>
+                    <div class="concept-desc">Type tags fast!</div>
+                </div>
+            </div>
+            
+            <div class="concept-item" data-game="match-master">
+                <span class="concept-icon">🔗</span>
+                <div>
+                    <div class="concept-title">Match Master</div>
+                    <div class="concept-desc">Match opening & closing tags</div>
+                </div>
+            </div>
+            
+            <div class="concept-item" data-game="code-breaker">
+                <span class="concept-icon">🔓</span>
+                <div>
+                    <div class="concept-title">Code Breaker</div>
+                    <div class="concept-desc">Fix broken HTML</div>
+                </div>
+            </div>
+            
+            <div class="concept-item" data-game="drag-drop">
+                <span class="concept-icon">🎪</span>
+                <div>
+                    <div class="concept-title">Drag & Drop</div>
+                    <div class="concept-desc">Build page by dragging tags</div>
+                </div>
+            </div>
+            
+            <div class="section-title">📝 Test Mode</div>
+            
+            <div class="concept-item test-mode" data-game="final-test">
+                <span class="concept-icon">🏆</span>
+                <div>
+                    <div class="concept-title">Final Challenge</div>
+                    <div class="concept-desc">Ultimate HTML test!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div class="game-wrapper">
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="header-left">
+                <h1 class="game-title" id="gameTitle">🧠 HTML <span>Quiz</span> Master</h1>
+                <div class="current-topic" id="currentTopic">Answer Questions & Level Up!</div>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="level">1</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Timer</div>
+                    <div class="stat-value" id="timer">30</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Game Area -->
+        <div id="gameArea" class="game-area">
+            <!-- Game content will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script src="../js/game-script.js"></script>
+</body>
+</html>
